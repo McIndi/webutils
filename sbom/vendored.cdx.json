@@ -395,7 +395,7 @@
       "properties": [
         {
           "name": "webutils:inside",
-          "value": "pdfmake 0.3.11 (via fontkit)"
+          "value": "pdfmake 0.3.11 (via fontkit; bundled helper code)"
         },
         {
           "name": "webutils:licence-file",
@@ -403,7 +403,7 @@
         },
         {
           "name": "webutils:note",
-          "value": "Declared by fontkit 2.0.4. The pdfmake bundle contains swc-style helper functions (_define_property, _inherits), but the package name and version are not shown in the bundle. See the OPEN item in THIRD_PARTY_NOTICES.md."
+          "value": "The npm registry says Apache-2.0 (repository swc-project/swc, packages/helpers). The swc repository has no NOTICE file at its root or in packages/helpers, so none ships. The pdfmake bundle holds swc-style helper functions."
         }
       ]
     },
@@ -548,7 +548,9 @@
       "version": "1.3.3",
       "licenses": [
         {
-          "expression": "MIT AND Apache-2.0"
+          "license": {
+            "id": "MIT"
+          }
         }
       ],
       "purl": "pkg:npm/brotli@1.3.3",
@@ -559,7 +561,7 @@
         },
         {
           "name": "webutils:note",
-          "value": "Decoder only. package.json says MIT but no MIT text ships. The decoder sources carry a Google Apache-2.0 header (Copyright 2013 Google Inc.)."
+          "value": "The brotli package declares MIT but ships no licence file; the copyright line is taken from its package author (Copyright (c) Devon Govett)."
         },
         {
           "name": "webutils:licence-file",
@@ -591,6 +593,906 @@
         {
           "name": "webutils:licence-file",
           "value": "svg-to-pdfkit-b091ebd.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@noble/ciphers@1.3.0",
+      "name": "@noble/ciphers",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40noble/ciphers@1.3.0",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "noble-ciphers-1.3.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@noble/hashes@1.8.2",
+      "name": "@noble/hashes",
+      "version": "1.8.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40noble/hashes@1.8.2",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "noble-hashes-1.8.2.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "base64-js@0.0.8",
+      "name": "base64-js",
+      "version": "0.0.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/base64-js@0.0.8",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "base64-js-0.0.8.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "base64-js@1.5.1",
+      "name": "base64-js",
+      "version": "1.5.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/base64-js@1.5.1",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "base64-js-1.5.1.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "browserify-zlib@0.2.0",
+      "name": "browserify-zlib",
+      "version": "0.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/browserify-zlib@0.2.0",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "browserify-zlib-0.2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "clone@2.1.2",
+      "name": "clone",
+      "version": "2.1.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/clone@2.1.2",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "clone-2.1.2.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "dfa@1.2.0",
+      "name": "dfa",
+      "version": "1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/dfa@1.2.0",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "dfa-1.2.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "fast-deep-equal@3.1.5",
+      "name": "fast-deep-equal",
+      "version": "3.1.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fast-deep-equal@3.1.5",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "fast-deep-equal-3.1.5.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "fontkit@2.0.4",
+      "name": "fontkit",
+      "version": "2.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fontkit@2.0.4",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "fontkit-2.0.4.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "js-md5@0.8.3",
+      "name": "js-md5",
+      "version": "0.8.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/js-md5@0.8.3",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "js-md5-0.8.3.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "linebreak@1.1.0",
+      "name": "linebreak",
+      "version": "1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/linebreak@1.1.0",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "linebreak-1.1.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pdfkit@0.19.1",
+      "name": "pdfkit",
+      "version": "0.19.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/pdfkit@0.19.1",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "pdfkit-0.19.1.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "restructure@3.0.2",
+      "name": "restructure",
+      "version": "3.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/restructure@3.0.2",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "restructure-3.0.2.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "tiny-inflate@1.0.3",
+      "name": "tiny-inflate",
+      "version": "1.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/tiny-inflate@1.0.3",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "tiny-inflate-1.0.3.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "unicode-properties@1.4.1",
+      "name": "unicode-properties",
+      "version": "1.4.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/unicode-properties@1.4.1",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "unicode-properties-1.4.1.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "unicode-trie@2.0.0",
+      "name": "unicode-trie",
+      "version": "2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/unicode-trie@2.0.0",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "unicode-trie-2.0.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pako@0.2.9",
+      "name": "pako",
+      "version": "0.2.9",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/pako@0.2.9",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "pako-0.2.9.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xmldoc@2.0.3",
+      "name": "xmldoc",
+      "version": "2.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/xmldoc@2.0.3",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "xmldoc-2.0.3.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@types/node@26.6.12",
+      "name": "@types/node",
+      "version": "26.6.12",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/node@26.6.12",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "types-node-26.6.12.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "core-util-is@1.0.3",
+      "name": "core-util-is",
+      "version": "1.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/core-util-is@1.0.3",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "core-util-is-1.0.3.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "immediate@3.0.6",
+      "name": "immediate",
+      "version": "3.0.6",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/immediate@3.0.6",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "immediate-3.0.6.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "inherits@2.0.4",
+      "name": "inherits",
+      "version": "2.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "purl": "pkg:npm/inherits@2.0.4",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "inherits-2.0.4.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "isarray@1.0.0",
+      "name": "isarray",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/isarray@1.0.0",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "isarray-1.0.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lie@3.3.0",
+      "name": "lie",
+      "version": "3.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/lie@3.3.0",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "lie-3.3.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "minimalistic-assert@1.0.1",
+      "name": "minimalistic-assert",
+      "version": "1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "purl": "pkg:npm/minimalistic-assert@1.0.1",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "minimalistic-assert-1.0.1.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "process-nextick-args@2.0.1",
+      "name": "process-nextick-args",
+      "version": "2.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/process-nextick-args@2.0.1",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "process-nextick-args-2.0.1.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "readable-stream@2.3.8",
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/readable-stream@2.3.8",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "readable-stream-2.3.8.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "safe-buffer@5.1.2",
+      "name": "safe-buffer",
+      "version": "5.1.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/safe-buffer@5.1.2",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "safe-buffer-5.1.2.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "setimmediate@1.0.5",
+      "name": "setimmediate",
+      "version": "1.0.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/setimmediate@1.0.5",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "setimmediate-1.0.5.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "string_decoder@1.1.1",
+      "name": "string_decoder",
+      "version": "1.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/string_decoder@1.1.1",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "string_decoder-1.1.1.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "undici-types@8.9.0",
+      "name": "undici-types",
+      "version": "8.9.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/undici-types@8.9.0",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "undici-types-8.9.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "util-deprecate@1.0.2",
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/util-deprecate@1.0.2",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "util-deprecate-1.0.2.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xml@1.0.1",
+      "name": "xml",
+      "version": "1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/xml@1.0.1",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (runtime dependency tree)"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "xml-1.0.1.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "Brotli decoder@2013",
+      "name": "Brotli decoder",
+      "version": "2013",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (via brotli 1.3.3)"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Brotli decoder, Copyright Google Inc., Apache-2.0. The decoder source files carry this header; the minified pdfmake.min.js does not keep it, so the header text is kept in sbom/licenses/brotli-1.3.3.txt and the notices."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "brotli-1.3.3.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "buffer@bundled in docx 9.11.0",
+      "name": "buffer",
+      "version": "bundled in docx 9.11.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (licence comment kept in the bundle)"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Bundle comment: 'The buffer module from node.js, for the browser. @author Feross Aboukhadijeh @license MIT'. The version is not stated in the bundle; the text is from buffer 6.0.3."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "buffer-bundled-in-docx.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ieee754@bundled in docx 9.11.0",
+      "name": "ieee754",
+      "version": "bundled in docx 9.11.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (licence comment kept in the bundle)"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Bundle comment: 'ieee754. BSD-3-Clause License. Feross Aboukhadijeh'. The version is not stated in the bundle; the text is from ieee754 1.2.1."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "ieee754-bundled-in-docx.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "String.fromCodePoint polyfill@0.1.0",
+      "name": "String.fromCodePoint polyfill",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (licence comment kept in the bundle)"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Bundle comment: 'http://mths.be/fromcodepoint v0.1.0 by @mathias'. Copyright Mathias Bynens."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "string-fromcodepoint-0.1.0.txt"
         }
       ]
     }

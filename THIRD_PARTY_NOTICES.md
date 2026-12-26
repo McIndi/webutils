@@ -22,9 +22,10 @@ written by hand). The table is checked against it by
 
 * MIT, ISC, BSD and Zlib components: the copyright notice and licence text
   must travel with a copy. The texts are in `sbom/licenses`.
-* Apache-2.0: `@swc/helpers` (see the open item below) and the Google decoder
-  code in `brotli`. The licence text is `sbom/licenses/apache-2.0.txt`.
-  Neither ships a NOTICE file.
+* Apache-2.0: `@swc/helpers` (helper code bundled in pdfmake) and the Google
+  Brotli decoder code inside `brotli`. The licence text is
+  `sbom/licenses/apache-2.0.txt`. The swc repository has no NOTICE file at its
+  root or in `packages/helpers`, so none ships. The brotli decoder has none.
 * Dual licences: `dompurify` is MPL-2.0 or Apache-2.0 and is used under
   Apache-2.0. `jszip` is MIT or GPL-3.0-or-later and is used under MIT.
 * BlueOak-1.0.0: `sax`. The text is `sbom/licenses/sax-1.8.1.txt`.
@@ -32,8 +33,68 @@ written by hand). The table is checked against it by
   CodeMirror 5.65.7 files, checked for all 7 URLs the pages load. Only the
   version string in `codemirror.min.js` differs. The licence text is from the
   CodeMirror 5.65.7 npm package.
-* `brotli`: the package says MIT but ships no MIT text. The decoder source
-  files carry a Google Apache-2.0 header. Both are listed.
+* `brotli`: MIT, Copyright (c) Devon Govett. The brotli package declares MIT
+  but ships no licence file; the copyright line is taken from its package
+  author. The text is in `sbom/licenses/brotli-1.3.3.txt`. The decoder files
+  inside it carry a Google header, listed below.
+
+### Bundled modules
+
+Bundled modules listed from the package's runtime dependency tree at version
+X; a minified bundle cannot be matched module by module. Here X is pdfmake
+0.3.11 and docx 9.11.0. The lists come from a scratch `npm install` of each
+package at that version, `npm ls --all --omit=dev`, and a licence scan of the
+installed tree. Every package in both trees is MIT, ISC, BSD-3-Clause, Zlib
+or BlueOak-1.0.0 (or a dual licence used under MIT). None is in the avoid or
+no-licence class. Each package is a row in the table below, with its licence
+text in `sbom/licenses`. `svg-to-pdfkit` is not in the pdfmake runtime tree: it
+is a build-time dependency that pdfmake copies into its bundle, so it is listed
+from the licence file shipped in the pdfmake package.
+
+Licence comments the bundles themselves keep:
+
+* `pdfmake.min.js`: `/*! pdfmake v0.3.11, @license MIT, @link http://pdfmake.org */`.
+* `docx` `index.umd.cjs`, the JSZip header: "JSZip v3.10.2 ... (c) 2009-2016
+  Stuart Knightley. Dual licenced under the MIT license or GPLv3. ... JSZip uses
+  the library pako released under the MIT license". Used under MIT.
+* `docx` `index.umd.cjs`, `/*! ieee754. BSD-3-Clause License. Feross
+  Aboukhadijeh <https://feross.org/opensource> */`. Listed as `ieee754`.
+* `docx` `index.umd.cjs`, `/*! The buffer module from node.js, for the
+  browser. @author Feross Aboukhadijeh <https://feross.org> @license MIT */`.
+  Listed as `buffer`.
+* `docx` `index.umd.cjs`, `/*! http://mths.be/fromcodepoint v0.1.0 by
+  @mathias */`. Listed as `String.fromCodePoint polyfill`.
+* The jsDelivr package listings show no `*.LICENSE.txt` file next to either
+  bundle. The files `build/pdfmake.min.js` and `index.umd.cjs` have no other
+  licence comment.
+* The versions of `buffer` and `ieee754` are not stated in the docx bundle.
+  The texts are from `buffer` 6.0.3 and `ieee754` 1.2.1, which have the same
+  licences as the bundled code.
+
+### Brotli decoder (inside brotli, inside pdfmake)
+
+Brotli decoder, Copyright Google Inc., Apache-2.0. The decoder source files in
+the brotli package carry this header. The minified `pdfmake.min.js` does not
+keep it, so it is repeated here and in `sbom/licenses/brotli-1.3.3.txt`:
+
+```
+Copyright 2013 Google Inc. All Rights Reserved.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
+The brotli package declares MIT but ships no licence file; the copyright line
+is taken from its package author.
 
 ### Roboto (inside pdfmake `vfs_fonts.js`)
 
@@ -60,9 +121,9 @@ Adobe copyright lines (for example "Copyright (c) 1985, 1987, 1989, 1990,
 the AFM strings in both files, checked in the files served by jsDelivr for
 pdfmake 0.3.11. The same text is in `sbom/licenses/adobe-core14-afm.txt`.
 
-### pako 1.0.11 (inside docx and pdfmake)
+### pako (inside docx and pdfmake)
 
-MIT, and Zlib for the parts ported from zlib. Copyright (C) 2014-2017 by
+pako 1.0.11 is MIT and Zlib for the parts ported from zlib; pako 0.2.9 (in pdfmake via unicode-trie) is MIT. Copyright (C) 2014-2017 by
 Vitaly Puzrin and Andrei Tuputcyn (MIT). Zlib terms and copyright, from the
 header of `lib/zlib/deflate.js`:
 
@@ -94,25 +155,62 @@ The MIT text is in `sbom/licenses/pako-1.0.11.txt`, with the Zlib terms.
 <!-- packages:start -->
 | Name | Version | Declared licence | Used under | Where | Used by |
 | --- | --- | --- | --- | --- | --- |
-| @swc/helpers | 0.5.24 | Apache-2.0 |  | inside pdfmake 0.3.11 (via fontkit) |  |
+| @noble/ciphers | 1.3.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| @noble/hashes | 1.8.2 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| @swc/helpers | 0.5.24 | Apache-2.0 |  | inside pdfmake 0.3.11 (via fontkit; bundled helper code) |  |
+| @types/node | 26.6.12 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | Adobe Core14 AFM font metrics | 1997 | LicenseRef-Adobe-Core14-AFM | LicenseRef-Adobe-Core14-AFM | inside pdfmake 0.3.11 (standard-fonts/Times.js and Courier.js) |  |
-| brotli | 1.3.3 | MIT AND Apache-2.0 |  | inside pdfmake 0.3.11 (via fontkit) |  |
+| base64-js | 0.0.8 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| base64-js | 1.5.1 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| brotli | 1.3.3 | MIT |  | inside pdfmake 0.3.11 (via fontkit) |  |
+| Brotli decoder | 2013 | Apache-2.0 |  | inside pdfmake 0.3.11 (via brotli 1.3.3) |  |
+| browserify-zlib | 0.2.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| buffer | bundled in docx 9.11.0 | MIT |  | inside docx 9.11.0 (licence comment kept in the bundle) |  |
+| clone | 2.1.2 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | codemirror | 6.65.7 | MIT |  | CDN | contentstudio, notes, static-page-generator, zip-workbench |
+| core-util-is | 1.0.3 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| dfa | 1.2.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | docx | 9.11.0 | MIT |  | CDN | markdown-documents |
 | dompurify | 3.2.6 | MPL-2.0 OR Apache-2.0 | Apache-2.0 | CDN | contentstudio, notes |
+| fast-deep-equal | 3.1.5 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | fflate | 0.8.2 | MIT |  | CDN | notes, repo2prompt, zip-workbench |
+| fontkit | 2.0.4 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | hash.js | 1.1.7 | MIT |  | inside docx 9.11.0 |  |
+| ieee754 | bundled in docx 9.11.0 | BSD-3-Clause |  | inside docx 9.11.0 (licence comment kept in the bundle) |  |
+| immediate | 3.0.6 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| inherits | 2.0.4 | ISC |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| isarray | 1.0.0 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| js-md5 | 0.8.3 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | jszip | 3.10.2 | MIT OR GPL-3.0-or-later | MIT | inside docx 9.11.0 |  |
+| lie | 3.3.0 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| linebreak | 1.1.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | marked | 12.0.2 | MIT |  | CDN | contentstudio, notes, static-page-generator |
 | marked | 18.1.1 | MIT |  | CDN | markdown-documents |
+| minimalistic-assert | 1.0.1 | ISC |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | nanoid | 6.0.2 | MIT |  | inside docx 9.11.0 |  |
+| pako | 0.2.9 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | pako | 1.0.11 | MIT AND Zlib |  | inside docx 9.11.0 (via jszip) and pdfmake 0.3.11 (via png-js) |  |
+| pdfkit | 0.19.1 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | pdfmake | 0.3.11 | MIT |  | CDN | markdown-documents |
 | png-js | 1.1.0 | MIT |  | inside pdfmake 0.3.11 (via pdfkit) |  |
+| process-nextick-args | 2.0.1 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| readable-stream | 2.3.8 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| restructure | 3.0.2 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | Roboto | 3.014 | OFL-1.1 |  | inside pdfmake 0.3.11 (vfs_fonts.js) |  |
+| safe-buffer | 5.1.2 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | sax | 1.8.1 | BlueOak-1.0.0 |  | inside docx 9.11.0 (via xml-js) and pdfmake 0.3.11 (via xmldoc) |  |
+| setimmediate | 1.0.5 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| String.fromCodePoint polyfill | 0.1.0 | MIT |  | inside docx 9.11.0 (licence comment kept in the bundle) |  |
+| string_decoder | 1.1.1 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | svg-to-pdfkit | b091ebd4e7b7d2310eb1003511cd5de480f7e0e1 | MIT |  | inside pdfmake 0.3.11 (build-time dependency, in the bundle) |  |
+| tiny-inflate | 1.0.3 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| undici-types | 8.9.0 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| unicode-properties | 1.4.1 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| unicode-trie | 2.0.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| util-deprecate | 1.0.2 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| xml | 1.0.1 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | xml-js | 1.6.11 | MIT |  | inside docx 9.11.0 |  |
+| xmldoc | 2.0.3 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 
 Reviewed entries, by exact version (`REVIEWED_PACKAGES` in `tools/check_licenses.py`):
 
@@ -137,6 +235,4 @@ repository. `tools/check_notices_open.py` runs in CI and in a release check;
 it blocks a release or a closed build while any remain, and never blocks a
 source pull request. WebUtils has no closed build.
 
-* OPEN: pdfmake 0.3.11 and docx 9.11.0: the nested packages listed above come from the npm dependency tree and from reading the bundle files for names. They were not matched against every module in the minified files, so a nested package may still be missing from the table (Grant or counsel).
-* OPEN: @swc/helpers 0.5.24 in pdfmake 0.3.11: fontkit 2.0.4 declares it and the bundle holds swc-style helper functions (`_define_property`, `_inherits`), but the bundle does not name the package or a version, so it is listed on that basis only (Grant or counsel).
-* OPEN: brotli 1.3.3: the package declares MIT but no MIT text with a copyright line exists in the package or its repository. The decoder files carry the Google Apache-2.0 header, which is shipped (Grant or counsel).
+None.
