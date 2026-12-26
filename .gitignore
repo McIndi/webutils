@@ -2,4 +2,5 @@ PLAN-*
 node_modules/
 playwright-report/
 test-results/
-coverage/
+coverage/sbom/dist/
+__pycache__/
