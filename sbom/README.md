@@ -21,7 +21,9 @@ ship, so they are not in the SBOM. The licence check still reads them.
     python -m unittest discover -s tools -p "test_*.py"
 
 CI runs these on every push and pull request and keeps `sbom/dist/` as the
-`sbom` artifact. The repo has no releases yet. When it does, attach the four
+`sbom` artifact. It also runs `python tools/check_notices_open.py`: on a
+branch it only reports OPEN lines in the notices; on a `v*` tag it fails, so
+a release cannot go out while any remain. The repo has no releases yet. When it does, attach the four
 `sbom/dist/` files to each release, as the licence policy asks.
 
 ## What the check does
@@ -33,9 +35,17 @@ CI runs these on every push and pull request and keeps `sbom/dist/` as the
   exceptions, malformed expressions and a missing licence.
 * Needs a `REVIEWED_PACKAGES` entry for an exact name and version when the
   licence is LGPL, MPL-2.0, CC BY, or a dual licence with a disallowed side.
+  The entry records the declared licence, the licence chosen and the reason.
+  It is still checked: the declared licence must be a valid expression and
+  match the entry, the choice must be allowed and be a declared option, and
+  the SBOM component must carry it as `webutils:used-under`.
+* Rejects every `LicenseRef-*`, with one named exception:
+  `LicenseRef-Adobe-Core14-AFM` through its reviewed entry (Grant's ruling).
+* Requires `package-lock.json`.
 * Fails when a page loads a CDN URL that is not in the SBOM, when the SBOM
-  lists a URL no page loads, or when a page loads a script or stylesheet from
-  any other host.
+  lists a URL no page loads, when a CDN URL's name or version differs from its
+  SBOM component, or when any HTML, JavaScript or CSS file under `docs` loads
+  something from another host, over plain http, or by a protocol-relative URL.
 
 ## When you change a library
 

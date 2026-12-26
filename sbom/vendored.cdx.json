@@ -65,7 +65,7 @@
         },
         {
           "name": "webutils:note",
-          "value": "Loaded from cdnjs. The cdnjs release labelled 6.65.7 reports CodeMirror.version 6.65.7 but has the CodeMirror 5 API (the README says CodeMirror 5). Licence text is from the CodeMirror 5.65.7 npm package, same project."
+          "value": "Loaded from cdnjs. The cdnjs files labelled 6.65.7 are byte-for-byte the CodeMirror 5.65.7 files (checked for all 7 URLs); only the version string in codemirror.min.js differs. The README says CodeMirror 5. Licence text is from the CodeMirror 5.65.7 npm package."
         },
         {
           "name": "webutils:licence-file",
@@ -156,12 +156,12 @@
           "value": "contentstudio, notes"
         },
         {
-          "name": "webutils:note",
-          "value": "Used under Apache-2.0."
-        },
-        {
           "name": "webutils:licence-file",
           "value": "dompurify-3.2.6.txt"
+        },
+        {
+          "name": "webutils:used-under",
+          "value": "Apache-2.0"
         }
       ]
     },
@@ -271,7 +271,7 @@
         },
         {
           "name": "webutils:note",
-          "value": "Webpack bundle of pdfmake and its npm dependencies (pdfkit, fontkit, linebreak, png-js, xmldoc and others). vfs_fonts.js embeds Roboto fonts."
+          "value": "Webpack bundle of pdfmake and its npm dependencies (pdfkit, fontkit, linebreak, png-js, xmldoc, svg-to-pdfkit, the brotli decoder and others). vfs_fonts.js embeds Roboto 3.014. Times.js and Courier.js embed Adobe Core 14 AFM font metrics, listed as their own component: the pdfmake MIT licence does not cover them."
         },
         {
           "name": "webutils:licence-file",
@@ -296,12 +296,12 @@
           "value": "docx 9.11.0"
         },
         {
-          "name": "webutils:note",
-          "value": "Used under MIT."
-        },
-        {
           "name": "webutils:licence-file",
           "value": "jszip-3.10.2.txt"
+        },
+        {
+          "name": "webutils:used-under",
+          "value": "MIT"
         }
       ]
     },
@@ -400,29 +400,197 @@
         {
           "name": "webutils:licence-file",
           "value": "apache-2.0.txt"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Declared by fontkit 2.0.4. The pdfmake bundle contains swc-style helper functions (_define_property, _inherits), but the package name and version are not shown in the bundle. See the OPEN item in THIRD_PARTY_NOTICES.md."
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "Roboto@embedded in pdfmake vfs_fonts.js",
+      "bom-ref": "Roboto@3.014",
       "name": "Roboto",
-      "version": "embedded in pdfmake vfs_fonts.js",
+      "version": "3.014",
       "licenses": [
         {
           "license": {
-            "id": "Apache-2.0"
+            "id": "OFL-1.1"
           }
         }
       ],
       "properties": [
         {
           "name": "webutils:inside",
-          "value": "pdfmake 0.3.11"
+          "value": "pdfmake 0.3.11 (vfs_fonts.js)"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic). Read from the name table of the embedded Roboto-Regular.ttf (version string 'Version 3.014; 2025'). Unmodified fonts."
         },
         {
           "name": "webutils:licence-file",
-          "value": "apache-2.0.txt"
+          "value": "roboto-ofl-1.1.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "Adobe Core14 AFM font metrics@1997",
+      "name": "Adobe Core14 AFM font metrics",
+      "version": "1997",
+      "licenses": [
+        {
+          "license": {
+            "id": "LicenseRef-Adobe-Core14-AFM"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (standard-fonts/Times.js and Courier.js)"
+        },
+        {
+          "name": "webutils:used-under",
+          "value": "LicenseRef-Adobe-Core14-AFM"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Adobe PostScript AFM files (Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Courier, Courier-Bold, Courier-Oblique, Courier-BoldOblique), converted to JavaScript by pdfkit and pdfmake. Allowed with a notice. pdfmake MIT does not cover them. Ruling by Grant, see REVIEWED_PACKAGES. The Adobe copyright lines are inside the AFM strings in both files."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "adobe-core14-afm.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xml-js@1.6.11",
+      "name": "xml-js",
+      "version": "1.6.11",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/xml-js@1.6.11",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "xml-js-1.6.11.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "nanoid@6.0.2",
+      "name": "nanoid",
+      "version": "6.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/nanoid@6.0.2",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "nanoid-6.0.2.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hash.js@1.1.7",
+      "name": "hash.js",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/hash.js@1.1.7",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0"
+        },
+        {
+          "name": "webutils:note",
+          "value": "The package ships no LICENSE file. The MIT text is the License section of its README (Copyright Fedor Indutny, 2014)."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "hash.js-1.1.7.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "brotli@1.3.3",
+      "name": "brotli",
+      "version": "1.3.3",
+      "licenses": [
+        {
+          "expression": "MIT AND Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/brotli@1.3.3",
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (via fontkit)"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Decoder only. package.json says MIT but no MIT text ships. The decoder sources carry a Google Apache-2.0 header (Copyright 2013 Google Inc.)."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "brotli-1.3.3.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "svg-to-pdfkit@b091ebd4e7b7d2310eb1003511cd5de480f7e0e1",
+      "name": "svg-to-pdfkit",
+      "version": "b091ebd4e7b7d2310eb1003511cd5de480f7e0e1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (build-time dependency, in the bundle)"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Git commit pinned by pdfmake 0.3.11 (package.json version 0.1.8). Copyright (c) 2019 SVG-to-PDFKit contributors."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "svg-to-pdfkit-b091ebd.txt"
         }
       ]
     }

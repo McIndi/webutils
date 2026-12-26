@@ -38,18 +38,19 @@ def _prop(comp: dict, name: str) -> str:
 
 
 def table(bom: dict) -> str:
-    rows = ["| Name | Version | Declared licence | Where | Used by |",
-            "| --- | --- | --- | --- | --- |"]
+    rows = ["| Name | Version | Declared licence | Used under | Where | Used by |",
+            "| --- | --- | --- | --- | --- | --- |"]
     for c in sorted(bom["components"], key=lambda c: (c["name"].lower(), c.get("version", ""))):
         where = "inside " + _prop(c, "webutils:inside") if _prop(c, "webutils:inside") else "CDN"
-        rows.append(f"| {c['name']} | {c.get('version', '')} | {_lic(c)} | {where} | "
+        rows.append(f"| {c['name']} | {c.get('version', '')} | {_lic(c)} | "
+                    f"{_prop(c, 'webutils:used-under')} | {where} | "
                     f"{_prop(c, 'webutils:used-by')} |")
     return "\n".join(rows)
 
 
 def reviewed() -> str:
-    return "\n".join(f"* `{n} {v}`: {why}"
-                     for (n, v), why in sorted(check_licenses.REVIEWED_PACKAGES.items()))
+    return "\n".join(f"* `{n} {v}`: used under {e['chosen']}. {e['reason']}"
+                     for (n, v), e in sorted(check_licenses.REVIEWED_PACKAGES.items()))
 
 
 def block(bom: dict) -> str:
