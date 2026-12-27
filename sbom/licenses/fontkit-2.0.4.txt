@@ -1,3 +1,5 @@
+Source: https://raw.githubusercontent.com/foliojs/fontkit/master/LICENSE (the fontkit 2.0.4 npm package ships no licence file)
+
 MIT text from the fontkit repository (the npm package ships no licence file).
 
 MIT License

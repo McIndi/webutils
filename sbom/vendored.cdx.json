@@ -156,12 +156,12 @@
           "value": "contentstudio, notes"
         },
         {
-          "name": "webutils:licence-file",
-          "value": "dompurify-3.2.6.txt"
-        },
-        {
           "name": "webutils:used-under",
           "value": "Apache-2.0"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "dompurify-3.2.6.txt"
         }
       ]
     },
@@ -296,12 +296,12 @@
           "value": "docx 9.11.0"
         },
         {
-          "name": "webutils:licence-file",
-          "value": "jszip-3.10.2.txt"
-        },
-        {
           "name": "webutils:used-under",
           "value": "MIT"
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "jszip-3.10.2.txt"
         }
       ]
     },
@@ -398,12 +398,12 @@
           "value": "pdfmake 0.3.11 (via fontkit; bundled helper code)"
         },
         {
-          "name": "webutils:licence-file",
-          "value": "apache-2.0.txt"
-        },
-        {
           "name": "webutils:note",
           "value": "The npm registry says Apache-2.0 (repository swc-project/swc, packages/helpers). The swc repository has no NOTICE file at its root or in packages/helpers, so none ships. The pdfmake bundle holds swc-style helper functions."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "apache-2.0.txt"
         }
       ]
     },
@@ -807,6 +807,10 @@
           "value": "pdfmake 0.3.11 (runtime dependency tree)"
         },
         {
+          "name": "webutils:licence-source",
+          "value": "https://raw.githubusercontent.com/foliojs/fontkit/master/LICENSE (the fontkit 2.0.4 npm package ships no licence file)"
+        },
+        {
           "name": "webutils:licence-file",
           "value": "fontkit-2.0.4.txt"
         }
@@ -1143,6 +1147,10 @@
           "value": "docx 9.11.0 (runtime dependency tree)"
         },
         {
+          "name": "webutils:licence-source",
+          "value": "https://raw.githubusercontent.com/juliangruber/isarray/master/LICENSE (the isarray 1.0.0 npm package ships no licence file)"
+        },
+        {
           "name": "webutils:licence-file",
           "value": "isarray-1.0.0.txt"
         }
@@ -1407,7 +1415,7 @@
         },
         {
           "name": "webutils:note",
-          "value": "Brotli decoder, Copyright Google Inc., Apache-2.0. The decoder source files carry this header; the minified pdfmake.min.js does not keep it, so the header text is kept in sbom/licenses/brotli-1.3.3.txt and the notices."
+          "value": "Brotli decoder, Copyright Google Inc., Apache-2.0. Seven of the 11 decoder files carry the header; all 11 are covered. The minified pdfmake.min.js does not keep it, so the header text is kept in sbom/licenses/brotli-1.3.3.txt and the notices."
         },
         {
           "name": "webutils:licence-file",
@@ -1437,6 +1445,10 @@
           "value": "Bundle comment: 'The buffer module from node.js, for the browser. @author Feross Aboukhadijeh @license MIT'. The version is not stated in the bundle; the text is from buffer 6.0.3."
         },
         {
+          "name": "webutils:licence-source",
+          "value": "LICENSE file of the npm package buffer@6.0.3 (the docx bundle does not state its buffer version)"
+        },
+        {
           "name": "webutils:licence-file",
           "value": "buffer-bundled-in-docx.txt"
         }
@@ -1462,6 +1474,10 @@
         {
           "name": "webutils:note",
           "value": "Bundle comment: 'ieee754. BSD-3-Clause License. Feross Aboukhadijeh'. The version is not stated in the bundle; the text is from ieee754 1.2.1."
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "LICENSE file of the npm package ieee754@1.2.1 (the docx bundle does not state its ieee754 version)"
         },
         {
           "name": "webutils:licence-file",
@@ -1491,8 +1507,1097 @@
           "value": "Bundle comment: 'http://mths.be/fromcodepoint v0.1.0 by @mathias'. Copyright Mathias Bynens."
         },
         {
+          "name": "webutils:licence-source",
+          "value": "https://raw.githubusercontent.com/mathiasbynens/String.fromCodePoint/master/LICENSE-MIT.txt"
+        },
+        {
           "name": "webutils:licence-file",
           "value": "string-fromcodepoint-0.1.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "available-typed-arrays@unverified",
+      "name": "available-typed-arrays",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package available-typed-arrays@1.0.7, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "available-typed-arrays-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "call-bind@unverified",
+      "name": "call-bind",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package call-bind@1.0.9, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "call-bind-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "call-bind-apply-helpers@unverified",
+      "name": "call-bind-apply-helpers",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package call-bind-apply-helpers@1.0.2, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "call-bind-apply-helpers-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "call-bound@unverified",
+      "name": "call-bound",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package call-bound@1.0.4, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "call-bound-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "define-data-property@unverified",
+      "name": "define-data-property",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package define-data-property@1.1.4, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "define-data-property-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "dunder-proto@unverified",
+      "name": "dunder-proto",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package dunder-proto@1.0.1, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "dunder-proto-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "es-define-property@unverified",
+      "name": "es-define-property",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package es-define-property@1.0.1, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "es-define-property-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "es-errors@unverified",
+      "name": "es-errors",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package es-errors@1.3.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "es-errors-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "es-object-atoms@unverified",
+      "name": "es-object-atoms",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package es-object-atoms@1.1.2, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "es-object-atoms-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "events@unverified",
+      "name": "events",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package events@3.3.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "events-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "for-each@unverified",
+      "name": "for-each",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package for-each@0.3.5, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "for-each-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "function-bind@unverified",
+      "name": "function-bind",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package function-bind@1.1.2, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "function-bind-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "get-intrinsic@unverified",
+      "name": "get-intrinsic",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package get-intrinsic@1.3.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "get-intrinsic-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "get-proto@unverified",
+      "name": "get-proto",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package get-proto@1.0.1, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "get-proto-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "gopd@unverified",
+      "name": "gopd",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package gopd@1.2.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "gopd-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "has-property-descriptors@unverified",
+      "name": "has-property-descriptors",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package has-property-descriptors@1.0.2, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "has-property-descriptors-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "has-symbols@unverified",
+      "name": "has-symbols",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package has-symbols@1.1.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "has-symbols-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "has-tostringtag@unverified",
+      "name": "has-tostringtag",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package has-tostringtag@1.0.2, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "has-tostringtag-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hasown@unverified",
+      "name": "hasown",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package hasown@2.0.4, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "hasown-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "is-arguments@unverified",
+      "name": "is-arguments",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package is-arguments@1.2.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "is-arguments-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "is-callable@unverified",
+      "name": "is-callable",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package is-callable@1.2.7, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "is-callable-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "is-generator-function@unverified",
+      "name": "is-generator-function",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package is-generator-function@1.1.2, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "is-generator-function-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "is-typed-array@unverified",
+      "name": "is-typed-array",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package is-typed-array@1.1.15, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "is-typed-array-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "math-intrinsics@unverified",
+      "name": "math-intrinsics",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package math-intrinsics@1.1.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "math-intrinsics-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "possible-typed-array-names@unverified",
+      "name": "possible-typed-array-names",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package possible-typed-array-names@1.1.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "possible-typed-array-names-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "set-function-length@unverified",
+      "name": "set-function-length",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package set-function-length@1.2.2, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "set-function-length-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "stream-browserify@unverified",
+      "name": "stream-browserify",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package stream-browserify@3.0.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "stream-browserify-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "util@unverified",
+      "name": "util",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package util@0.12.5, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "util-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vite-plugin-node-polyfills@unverified",
+      "name": "vite-plugin-node-polyfills",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package vite-plugin-node-polyfills@0.28.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "vite-plugin-node-polyfills-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "which-typed-array@unverified",
+      "name": "which-typed-array",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package which-typed-array@1.1.24, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules comment); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "which-typed-array-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@oxc-project/runtime@0.152.0",
+      "name": "@oxc-project/runtime",
+      "version": "0.152.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package @oxc-project/runtime@0.152.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "The version is stated in the region comments of index.umd.cjs (@oxc-project+runtime@0.152.0)."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "oxc-project-runtime-0.152.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rolldown@unverified",
+      "name": "rolldown",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package rolldown@1.6.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (the rolldown/runtime.js region); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "rolldown-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "core-js@3.49.0",
+      "name": "core-js",
+      "version": "3.49.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (named in the CDN file pdfmake.min.js)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package core-js@3.49.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "The version is stated in the bundle (a core-js/blob/v3.49.0/LICENSE URL and a copyright line for Denis Pushkarev and CoreJS Company)."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "core-js-3.49.0.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "events@unverified",
+      "name": "events",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (named in the CDN file pdfmake.min.js)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package events@3.3.0, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the pdfmake CDN file (the Node events EventEmitter code); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "events-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "file-saver@unverified",
+      "name": "file-saver",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "pdfmake 0.3.11 (named in the CDN file pdfmake.min.js)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package file-saver@2.0.5, file LICENSE.md"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the pdfmake CDN file (the FileSaver saveAs code); the file does not state a version."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "file-saver-unverified.txt"
         }
       ]
     }

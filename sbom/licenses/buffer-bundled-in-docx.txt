@@ -1,3 +1,5 @@
+Source: LICENSE file of the npm package buffer@6.0.3 (the docx bundle does not state its buffer version)
+
 The MIT License (MIT)
 
 Copyright (c) Feross Aboukhadijeh, and other contributors.

@@ -42,14 +42,30 @@ written by hand). The table is checked against it by
 
 Bundled modules listed from the package's runtime dependency tree at version
 X; a minified bundle cannot be matched module by module. Here X is pdfmake
-0.3.11 and docx 9.11.0. The lists come from a scratch `npm install` of each
-package at that version, `npm ls --all --omit=dev`, and a licence scan of the
-installed tree. Every package in both trees is MIT, ISC, BSD-3-Clause, Zlib
-or BlueOak-1.0.0 (or a dual licence used under MIT). None is in the avoid or
-no-licence class. Each package is a row in the table below, with its licence
-text in `sbom/licenses`. `svg-to-pdfkit` is not in the pdfmake runtime tree: it
-is a build-time dependency that pdfmake copies into its bundle, so it is listed
-from the licence file shipped in the pdfmake package.
+0.3.11 and docx 9.11.0. The lists come from two sources, both in the table
+below.
+
+* The runtime dependency trees: a scratch `npm install` of each package at
+  that version, `npm ls --all --omit=dev`, and a licence scan of the installed
+  tree. Every package in both trees is MIT, ISC, BSD-3-Clause, Zlib or
+  BlueOak-1.0.0 (or a dual licence used under MIT). None is in the avoid or
+  no-licence class.
+* The CDN files the pages actually load. `index.umd.cjs` (docx 9.11.0) is
+  not minified: its `//#region node_modules/<package>/` comments name 45
+  packages, plus the `@oxc-project/runtime` 0.152.0 and `rolldown` runtime
+  helpers. Every one of them is in the table. `pdfmake.min.js` is minified and
+  names few modules: its text names `core-js` 3.49.0 (in a licence URL and
+  copyright line), and it contains the code of `events` and `file-saver`
+  (the `EventEmitter` module and `saveAs`). All three are in the table. The
+  node polyfill packages that docx's build adds (`events`, `util`,
+  `stream-browserify` and the small packages they use) are MIT.
+
+Where the build does not state a version, the table says `unverified`. The
+licence text for such a component is from the current npm release of the
+package, and the licence is the one the package declares. All of these are
+MIT. `svg-to-pdfkit` is not in the pdfmake runtime tree: it is a build-time
+dependency that pdfmake copies into its bundle, so it is listed from the
+licence file shipped in the pdfmake package.
 
 Licence comments the bundles themselves keep:
 
@@ -71,11 +87,33 @@ Licence comments the bundles themselves keep:
   The texts are from `buffer` 6.0.3 and `ieee754` 1.2.1, which have the same
   licences as the bundled code.
 
+### Where some licence texts came from
+
+* `fontkit` 2.0.4: the npm package ships no licence file. The MIT text is from
+  https://raw.githubusercontent.com/foliojs/fontkit/master/LICENSE.
+* `isarray` 1.0.0: the npm package ships no licence file. The MIT text is from
+  https://raw.githubusercontent.com/juliangruber/isarray/master/LICENSE.
+* `buffer`: the LICENSE file of the npm package `buffer` 6.0.3. The docx
+  bundle does not state its buffer version.
+* `ieee754`: the LICENSE file of the npm package `ieee754` 1.2.1. The docx
+  bundle does not state its ieee754 version.
+* `String.fromCodePoint polyfill` 0.1.0: https://raw.githubusercontent.com/mathiasbynens/String.fromCodePoint/master/LICENSE-MIT.txt.
+
+The same source is in each file under `sbom/licenses` (first line) and in the
+`webutils:licence-source` property of the SBOM component.
+
 ### Brotli decoder (inside brotli, inside pdfmake)
 
-Brotli decoder, Copyright Google Inc., Apache-2.0. The decoder source files in
-the brotli package carry this header. The minified `pdfmake.min.js` does not
-keep it, so it is repeated here and in `sbom/licenses/brotli-1.3.3.txt`:
+Brotli decoder, Copyright Google Inc., Apache-2.0. The brotli package has 11
+decoder files in `dec/`. Seven of them carry the Google header below:
+`bit_reader.js`, `context.js`, `decode.js`, `dictionary-data.js`,
+`dictionary.js`, `prefix.js` and `transform.js`. The other four
+(`dictionary-browser.js`, `dictionary.bin.js`, `huffman.js` and `streams.js`)
+have no header of their own. All eleven are covered by this entry. The minified
+`pdfmake.min.js` does not keep the header, so it is repeated here, word for
+word, and in `sbom/licenses/brotli-1.3.3.txt`. WebUtils does not ship unminified
+source or source maps of this decoder; if a release ever does, the headers stay
+in those copies.
 
 ```
 Copyright 2013 Google Inc. All Rights Reserved.
@@ -157,28 +195,55 @@ The MIT text is in `sbom/licenses/pako-1.0.11.txt`, with the Zlib terms.
 | --- | --- | --- | --- | --- | --- |
 | @noble/ciphers | 1.3.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | @noble/hashes | 1.8.2 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| @oxc-project/runtime | 0.152.0 | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | @swc/helpers | 0.5.24 | Apache-2.0 |  | inside pdfmake 0.3.11 (via fontkit; bundled helper code) |  |
 | @types/node | 26.6.12 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | Adobe Core14 AFM font metrics | 1997 | LicenseRef-Adobe-Core14-AFM | LicenseRef-Adobe-Core14-AFM | inside pdfmake 0.3.11 (standard-fonts/Times.js and Courier.js) |  |
+| available-typed-arrays | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | base64-js | 0.0.8 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | base64-js | 1.5.1 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | brotli | 1.3.3 | MIT |  | inside pdfmake 0.3.11 (via fontkit) |  |
 | Brotli decoder | 2013 | Apache-2.0 |  | inside pdfmake 0.3.11 (via brotli 1.3.3) |  |
 | browserify-zlib | 0.2.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | buffer | bundled in docx 9.11.0 | MIT |  | inside docx 9.11.0 (licence comment kept in the bundle) |  |
+| call-bind | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| call-bind-apply-helpers | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| call-bound | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | clone | 2.1.2 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | codemirror | 6.65.7 | MIT |  | CDN | contentstudio, notes, static-page-generator, zip-workbench |
+| core-js | 3.49.0 | MIT |  | inside pdfmake 0.3.11 (named in the CDN file pdfmake.min.js) |  |
 | core-util-is | 1.0.3 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| define-data-property | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | dfa | 1.2.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | docx | 9.11.0 | MIT |  | CDN | markdown-documents |
 | dompurify | 3.2.6 | MPL-2.0 OR Apache-2.0 | Apache-2.0 | CDN | contentstudio, notes |
+| dunder-proto | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| es-define-property | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| es-errors | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| es-object-atoms | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| events | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| events | unverified | MIT |  | inside pdfmake 0.3.11 (named in the CDN file pdfmake.min.js) |  |
 | fast-deep-equal | 3.1.5 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | fflate | 0.8.2 | MIT |  | CDN | notes, repo2prompt, zip-workbench |
+| file-saver | unverified | MIT |  | inside pdfmake 0.3.11 (named in the CDN file pdfmake.min.js) |  |
 | fontkit | 2.0.4 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| for-each | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| function-bind | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| get-intrinsic | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| get-proto | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| gopd | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| has-property-descriptors | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| has-symbols | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| has-tostringtag | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | hash.js | 1.1.7 | MIT |  | inside docx 9.11.0 |  |
+| hasown | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | ieee754 | bundled in docx 9.11.0 | BSD-3-Clause |  | inside docx 9.11.0 (licence comment kept in the bundle) |  |
 | immediate | 3.0.6 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | inherits | 2.0.4 | ISC |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| is-arguments | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| is-callable | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| is-generator-function | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| is-typed-array | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | isarray | 1.0.0 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | js-md5 | 0.8.3 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | jszip | 3.10.2 | MIT OR GPL-3.0-or-later | MIT | inside docx 9.11.0 |  |
@@ -186,6 +251,7 @@ The MIT text is in `sbom/licenses/pako-1.0.11.txt`, with the Zlib terms.
 | linebreak | 1.1.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | marked | 12.0.2 | MIT |  | CDN | contentstudio, notes, static-page-generator |
 | marked | 18.1.1 | MIT |  | CDN | markdown-documents |
+| math-intrinsics | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | minimalistic-assert | 1.0.1 | ISC |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | nanoid | 6.0.2 | MIT |  | inside docx 9.11.0 |  |
 | pako | 0.2.9 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
@@ -193,13 +259,17 @@ The MIT text is in `sbom/licenses/pako-1.0.11.txt`, with the Zlib terms.
 | pdfkit | 0.19.1 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | pdfmake | 0.3.11 | MIT |  | CDN | markdown-documents |
 | png-js | 1.1.0 | MIT |  | inside pdfmake 0.3.11 (via pdfkit) |  |
+| possible-typed-array-names | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | process-nextick-args | 2.0.1 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | readable-stream | 2.3.8 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | restructure | 3.0.2 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | Roboto | 3.014 | OFL-1.1 |  | inside pdfmake 0.3.11 (vfs_fonts.js) |  |
+| rolldown | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | safe-buffer | 5.1.2 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | sax | 1.8.1 | BlueOak-1.0.0 |  | inside docx 9.11.0 (via xml-js) and pdfmake 0.3.11 (via xmldoc) |  |
+| set-function-length | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | setimmediate | 1.0.5 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| stream-browserify | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | String.fromCodePoint polyfill | 0.1.0 | MIT |  | inside docx 9.11.0 (licence comment kept in the bundle) |  |
 | string_decoder | 1.1.1 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | svg-to-pdfkit | b091ebd4e7b7d2310eb1003511cd5de480f7e0e1 | MIT |  | inside pdfmake 0.3.11 (build-time dependency, in the bundle) |  |
@@ -207,7 +277,10 @@ The MIT text is in `sbom/licenses/pako-1.0.11.txt`, with the Zlib terms.
 | undici-types | 8.9.0 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | unicode-properties | 1.4.1 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | unicode-trie | 2.0.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| util | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | util-deprecate | 1.0.2 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| vite-plugin-node-polyfills | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
+| which-typed-array | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | xml | 1.0.1 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | xml-js | 1.6.11 | MIT |  | inside docx 9.11.0 |  |
 | xmldoc | 2.0.3 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |

@@ -1,3 +1,5 @@
+Source: LICENSE file of the npm package ieee754@1.2.1 (the docx bundle does not state its ieee754 version)
+
 Copyright 2008 Fair Oaks Labs, Inc.
 
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:

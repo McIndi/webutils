@@ -26,8 +26,9 @@ SOFTWARE.
 
 ----
 
-Brotli decoder, Copyright Google Inc., Apache-2.0. Every decoder source file
-(dec/*.js) carries this header. The Apache-2.0 text is in apache-2.0.txt.
+Brotli decoder, Copyright Google Inc., Apache-2.0. Seven of the 11 decoder files in
+dec/ carry this header (bit_reader.js, context.js, decode.js, dictionary-data.js,
+dictionary.js, prefix.js, transform.js); all 11 are covered by this entry. The Apache-2.0 text is in apache-2.0.txt.
 
 /* Copyright 2013 Google Inc. All Rights Reserved.
 
