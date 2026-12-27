@@ -403,7 +403,7 @@
         },
         {
           "name": "webutils:licence-file",
-          "value": "apache-2.0.txt"
+          "value": "swc-helpers-0.5.24.txt"
         }
       ]
     },
@@ -561,7 +561,7 @@
         },
         {
           "name": "webutils:note",
-          "value": "The brotli package declares MIT but ships no licence file; the copyright line is taken from its package author (Copyright (c) Devon Govett)."
+          "value": "The brotli package declares MIT but ships no licence file; the copyright line is taken from its package author (Copyright (c) Devon Govett). The seven decoder files with a Google header have their own entry (Brotli decoder)."
         },
         {
           "name": "webutils:licence-file",
@@ -1415,11 +1415,11 @@
         },
         {
           "name": "webutils:note",
-          "value": "Brotli decoder, Copyright Google Inc., Apache-2.0. Seven of the 11 decoder files carry the header; all 11 are covered. The minified pdfmake.min.js does not keep it, so the header text is kept in sbom/licenses/brotli-1.3.3.txt and the notices."
+          "value": "Brotli decoder, Copyright Google Inc., Apache-2.0. Covers only the seven decoder files that carry the Google header (bit_reader.js, context.js, decode.js, dictionary-data.js, dictionary.js, prefix.js, transform.js). The other four files have no header and are covered by the brotli package's MIT declaration. The minified pdfmake.min.js has no Google header, so the header text is kept in sbom/licenses/brotli-decoder-google-apache-2.0.txt and the notices."
         },
         {
           "name": "webutils:licence-file",
-          "value": "brotli-1.3.3.txt"
+          "value": "brotli-decoder-google-apache-2.0.txt"
         }
       ]
     },
@@ -1508,7 +1508,7 @@
         },
         {
           "name": "webutils:licence-source",
-          "value": "https://raw.githubusercontent.com/mathiasbynens/String.fromCodePoint/master/LICENSE-MIT.txt"
+          "value": "https://raw.githubusercontent.com/mathiasbynens/String.fromCodePoint/v0.1.0/LICENSE-MIT.txt (the v0.1.0 tag)"
         },
         {
           "name": "webutils:licence-file",
@@ -2598,6 +2598,68 @@
         {
           "name": "webutils:licence-file",
           "value": "file-saver-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "base64-js@unverified",
+      "name": "base64-js",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package base64-js@1.5.1, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Named in the docx CDN file (a //#region node_modules/base64-js/index.js comment); the file does not state a version. The pdfmake tree entries (0.0.8 and 1.5.1) are separate."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "base64-js-unverified.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "readable-stream@unverified",
+      "name": "readable-stream",
+      "version": "unverified",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "webutils:inside",
+          "value": "docx 9.11.0 (named in the CDN file index.umd.cjs)"
+        },
+        {
+          "name": "webutils:licence-source",
+          "value": "npm package readable-stream@3.6.2, file LICENSE"
+        },
+        {
+          "name": "webutils:note",
+          "value": "Nested copy in the docx CDN file at node_modules/stream-browserify/node_modules/readable-stream. The module paths exist in 3.6.2 and not in 2.3.8, so it is not the 2.3.8 entry; the exact version is unverified until identified."
+        },
+        {
+          "name": "webutils:licence-file",
+          "value": "readable-stream-unverified.txt"
         }
       ]
     }

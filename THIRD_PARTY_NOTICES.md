@@ -22,8 +22,11 @@ written by hand). The table is checked against it by
 
 * MIT, ISC, BSD and Zlib components: the copyright notice and licence text
   must travel with a copy. The texts are in `sbom/licenses`.
-* Apache-2.0: `@swc/helpers` (helper code bundled in pdfmake) and the Google
-  Brotli decoder code inside `brotli`. The licence text is
+* Apache-2.0: `@swc/helpers` (helper code bundled in pdfmake) and the seven
+  Google-headed Brotli decoder files inside `brotli`. The swc text, with its
+  own copyright line, is `sbom/licenses/swc-helpers-0.5.24.txt`. The Google
+  text is in `sbom/licenses/brotli-decoder-google-apache-2.0.txt`. The generic
+  Apache-2.0 text, with no copyright holder named, is
   `sbom/licenses/apache-2.0.txt`. The swc repository has no NOTICE file at its
   root or in `packages/helpers`, so none ships. The brotli decoder has none.
 * Dual licences: `dompurify` is MPL-2.0 or Apache-2.0 and is used under
@@ -59,6 +62,12 @@ below.
   (the `EventEmitter` module and `saveAs`). All three are in the table. The
   node polyfill packages that docx's build adds (`events`, `util`,
   `stream-browserify` and the small packages they use) are MIT.
+
+The docx file also names `base64-js` (version not stated) and holds a nested
+copy of `readable-stream` at `stream-browserify/node_modules/readable-stream`.
+Its module paths exist in 3.6.2 and not in 2.3.8, so it is not the 2.3.8
+entry. Both are listed as `unverified` until identified, next to the versioned
+entries from the dependency trees.
 
 Where the build does not state a version, the table says `unverified`. The
 licence text for such a component is from the current npm release of the
@@ -97,23 +106,26 @@ Licence comments the bundles themselves keep:
   bundle does not state its buffer version.
 * `ieee754`: the LICENSE file of the npm package `ieee754` 1.2.1. The docx
   bundle does not state its ieee754 version.
-* `String.fromCodePoint polyfill` 0.1.0: https://raw.githubusercontent.com/mathiasbynens/String.fromCodePoint/master/LICENSE-MIT.txt.
+* `String.fromCodePoint polyfill` 0.1.0: the exact text of the `v0.1.0` tag,
+  https://raw.githubusercontent.com/mathiasbynens/String.fromCodePoint/v0.1.0/LICENSE-MIT.txt.
 
 The same source is in each file under `sbom/licenses` (first line) and in the
 `webutils:licence-source` property of the SBOM component.
 
 ### Brotli decoder (inside brotli, inside pdfmake)
 
-Brotli decoder, Copyright Google Inc., Apache-2.0. The brotli package has 11
-decoder files in `dec/`. Seven of them carry the Google header below:
-`bit_reader.js`, `context.js`, `decode.js`, `dictionary-data.js`,
-`dictionary.js`, `prefix.js` and `transform.js`. The other four
-(`dictionary-browser.js`, `dictionary.bin.js`, `huffman.js` and `streams.js`)
-have no header of their own. All eleven are covered by this entry. The minified
-`pdfmake.min.js` does not keep the header, so it is repeated here, word for
-word, and in `sbom/licenses/brotli-1.3.3.txt`. WebUtils does not ship unminified
-source or source maps of this decoder; if a release ever does, the headers stay
-in those copies.
+Brotli decoder, Copyright Google Inc., Apache-2.0. This entry covers only the
+seven decoder files in `dec/` of the brotli package that carry the Google
+header below: `bit_reader.js`, `context.js`, `decode.js`,
+`dictionary-data.js`, `dictionary.js`, `prefix.js` and `transform.js`. The
+other four of the 11 files (`dictionary-browser.js`, `dictionary.bin.js`,
+`huffman.js` and `streams.js`) have no header and are not covered by this
+entry; the brotli package's own MIT declaration (above) applies to them. The
+minified `pdfmake.min.js` has no Google header, so it is repeated here, word
+for word, and in `sbom/licenses/brotli-decoder-google-apache-2.0.txt`, which
+also holds the Apache-2.0 text. WebUtils does not ship unminified source or
+source maps of this decoder; if a release ever does, the headers stay in those
+copies.
 
 ```
 Copyright 2013 Google Inc. All Rights Reserved.
@@ -202,6 +214,7 @@ The MIT text is in `sbom/licenses/pako-1.0.11.txt`, with the Zlib terms.
 | available-typed-arrays | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | base64-js | 0.0.8 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | base64-js | 1.5.1 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
+| base64-js | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | brotli | 1.3.3 | MIT |  | inside pdfmake 0.3.11 (via fontkit) |  |
 | Brotli decoder | 2013 | Apache-2.0 |  | inside pdfmake 0.3.11 (via brotli 1.3.3) |  |
 | browserify-zlib | 0.2.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
@@ -262,6 +275,7 @@ The MIT text is in `sbom/licenses/pako-1.0.11.txt`, with the Zlib terms.
 | possible-typed-array-names | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | process-nextick-args | 2.0.1 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
 | readable-stream | 2.3.8 | MIT |  | inside docx 9.11.0 (runtime dependency tree) |  |
+| readable-stream | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | restructure | 3.0.2 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | Roboto | 3.014 | OFL-1.1 |  | inside pdfmake 0.3.11 (vfs_fonts.js) |  |
 | rolldown | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
