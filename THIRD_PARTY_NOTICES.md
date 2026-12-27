@@ -22,10 +22,10 @@ written by hand). The table is checked against it by
 
 * MIT, ISC, BSD and Zlib components: the copyright notice and licence text
   must travel with a copy. The texts are in `sbom/licenses`.
-* Apache-2.0: `@swc/helpers` (helper code bundled in pdfmake) and the seven
-  Google-headed Brotli decoder files inside `brotli`. The swc text, with its
-  own copyright line, is `sbom/licenses/swc-helpers-0.5.24.txt`. The Google
-  text is in `sbom/licenses/brotli-decoder-google-apache-2.0.txt`. The generic
+* Apache-2.0: `@swc/helpers` (helper code bundled in pdfmake) and the Google
+  Brotli decoder code inside `brotli`. The swc text, with its own copyright
+  line, is `sbom/licenses/swc-helpers-0.5.24.txt`. The Google notice and text
+  are in `sbom/licenses/brotli-1.3.3.txt`. The generic
   Apache-2.0 text, with no copyright holder named, is
   `sbom/licenses/apache-2.0.txt`. The swc repository has no NOTICE file at its
   root or in `packages/helpers`, so none ships. The brotli decoder has none.
@@ -36,10 +36,10 @@ written by hand). The table is checked against it by
   CodeMirror 5.65.7 files, checked for all 7 URLs the pages load. Only the
   version string in `codemirror.min.js` differs. The licence text is from the
   CodeMirror 5.65.7 npm package.
-* `brotli`: MIT, Copyright (c) Devon Govett. The brotli package declares MIT
-  but ships no licence file; the copyright line is taken from its package
-  author. The text is in `sbom/licenses/brotli-1.3.3.txt`. The decoder files
-  inside it carry a Google header, listed below.
+* `brotli`: MIT, JavaScript port by Devon Govett, with Google's Apache-2.0
+  notice on its decoder. One entry names all 11 decoder files; see the Brotli
+  decoder section below. The package declares MIT but ships no licence file;
+  the copyright line is taken from its package author.
 
 ### Bundled modules
 
@@ -112,20 +112,22 @@ Licence comments the bundles themselves keep:
 The same source is in each file under `sbom/licenses` (first line) and in the
 `webutils:licence-source` property of the SBOM component.
 
-### Brotli decoder (inside brotli, inside pdfmake)
+### Brotli decoder (inside brotli 1.3.3, inside pdfmake)
 
-Brotli decoder, Copyright Google Inc., Apache-2.0. This entry covers only the
-seven decoder files in `dec/` of the brotli package that carry the Google
-header below: `bit_reader.js`, `context.js`, `decode.js`,
-`dictionary-data.js`, `dictionary.js`, `prefix.js` and `transform.js`. The
-other four of the 11 files (`dictionary-browser.js`, `dictionary.bin.js`,
-`huffman.js` and `streams.js`) have no header and are not covered by this
-entry; the brotli package's own MIT declaration (above) applies to them. The
-minified `pdfmake.min.js` has no Google header, so it is repeated here, word
-for word, and in `sbom/licenses/brotli-decoder-google-apache-2.0.txt`, which
-also holds the Apache-2.0 text. WebUtils does not ship unminified source or
-source maps of this decoder; if a release ever does, the headers stay in those
-copies.
+One entry for the 11 decoder files in `dec/` of the brotli 1.3.3 package:
+`bit_reader.js`, `context.js`, `decode.js`, `dictionary-browser.js`,
+`dictionary-data.js`, `dictionary.bin.js`, `dictionary.js`, `huffman.js`,
+`prefix.js`, `streams.js` and `transform.js`.
+
+Copyright 2013 Google Inc. All Rights Reserved. Licensed under the Apache License, Version 2.0 (text: `sbom/licenses/brotli-1.3.3.txt`).
+
+JavaScript port: Copyright (c) Devon Govett, MIT License (text: `sbom/licenses/brotli-1.3.3.txt`).
+
+Seven files carry the Google header. huffman.js, dictionary.bin.js and the other two unheaded files are attributed the same way because they derive from the same Google code and dictionary.
+
+The seven files with the header are `bit_reader.js`, `context.js`,
+`decode.js`, `dictionary-data.js`, `dictionary.js`, `prefix.js` and
+`transform.js`. The header, word for word:
 
 ```
 Copyright 2013 Google Inc. All Rights Reserved.
@@ -143,8 +145,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-The brotli package declares MIT but ships no licence file; the copyright line
-is taken from its package author.
+The minified `pdfmake.min.js` has no Google header, so it is kept here and in
+`sbom/licenses/brotli-1.3.3.txt`. The brotli package declares MIT but ships no
+licence file; the copyright line is taken from its package author. The SBOM
+component keeps the declared licence (MIT) and records the Apache-2.0 notice as
+evidence. WebUtils does not ship unminified source or source maps of this
+decoder; if a release ever does, the headers stay in those copies.
 
 ### Roboto (inside pdfmake `vfs_fonts.js`)
 
@@ -216,7 +222,6 @@ The MIT text is in `sbom/licenses/pako-1.0.11.txt`, with the Zlib terms.
 | base64-js | 1.5.1 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | base64-js | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |
 | brotli | 1.3.3 | MIT |  | inside pdfmake 0.3.11 (via fontkit) |  |
-| Brotli decoder | 2013 | Apache-2.0 |  | inside pdfmake 0.3.11 (via brotli 1.3.3) |  |
 | browserify-zlib | 0.2.0 | MIT |  | inside pdfmake 0.3.11 (runtime dependency tree) |  |
 | buffer | bundled in docx 9.11.0 | MIT |  | inside docx 9.11.0 (licence comment kept in the bundle) |  |
 | call-bind | unverified | MIT |  | inside docx 9.11.0 (named in the CDN file index.umd.cjs) |  |

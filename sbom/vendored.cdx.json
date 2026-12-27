@@ -561,7 +561,11 @@
         },
         {
           "name": "webutils:note",
-          "value": "The brotli package declares MIT but ships no licence file; the copyright line is taken from its package author (Copyright (c) Devon Govett). The seven decoder files with a Google header have their own entry (Brotli decoder)."
+          "value": "The brotli package declares MIT but ships no licence file; the copyright line is taken from its package author (JavaScript port: Copyright (c) Devon Govett, MIT License). The declared licence stays MIT. The decoder files carry a Google Apache-2.0 notice, recorded as evidence in webutils:notice-evidence."
+        },
+        {
+          "name": "webutils:notice-evidence",
+          "value": "One entry for all 11 decoder files in dec/ (bit_reader.js, context.js, decode.js, dictionary-browser.js, dictionary-data.js, dictionary.bin.js, dictionary.js, huffman.js, prefix.js, streams.js, transform.js). Copyright 2013 Google Inc. All Rights Reserved. Licensed under the Apache License, Version 2.0 (text in brotli-1.3.3.txt). JavaScript port: Copyright (c) Devon Govett, MIT License. Seven files carry the Google header. huffman.js, dictionary.bin.js and the other two unheaded files are attributed the same way because they derive from the same Google code and dictionary. The minified pdfmake.min.js has no Google header."
         },
         {
           "name": "webutils:licence-file",
@@ -1393,33 +1397,6 @@
         {
           "name": "webutils:licence-file",
           "value": "xml-1.0.1.txt"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "Brotli decoder@2013",
-      "name": "Brotli decoder",
-      "version": "2013",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "webutils:inside",
-          "value": "pdfmake 0.3.11 (via brotli 1.3.3)"
-        },
-        {
-          "name": "webutils:note",
-          "value": "Brotli decoder, Copyright Google Inc., Apache-2.0. Covers only the seven decoder files that carry the Google header (bit_reader.js, context.js, decode.js, dictionary-data.js, dictionary.js, prefix.js, transform.js). The other four files have no header and are covered by the brotli package's MIT declaration. The minified pdfmake.min.js has no Google header, so the header text is kept in sbom/licenses/brotli-decoder-google-apache-2.0.txt and the notices."
-        },
-        {
-          "name": "webutils:licence-file",
-          "value": "brotli-decoder-google-apache-2.0.txt"
         }
       ]
     },
