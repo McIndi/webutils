@@ -340,3 +340,5 @@ Top 5 improvements that increase daily usefulness while preserving the static, l
 ## License
 
 MIT. Use and modify freely for personal or commercial projects.
+
+Third-party libraries that the apps load are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The SBOM and the licence check are described in [sbom/README.md](sbom/README.md). CI fails on a blocked or unreviewed licence.
